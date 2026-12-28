@@ -1,13 +1,45 @@
 # GPA Planner
 
-A responsive, static GPA planner built with HTML, CSS and vanilla JavaScript. Add and remove courses, calculate a credit-weighted GPA on a 4.00 scale, and keep the course list saved in your browser. Includes custom SVG branding and favicon.
+A clean, responsive GPA planner built with HTML, CSS and vanilla JavaScript. Track courses, see your credit-weighted GPA update instantly, and keep your list saved in your browser. Includes a custom SVG logo and favicon.
+
+## Features
+
+- Add courses with a name, credit hours and letter grade
+- Calculate a weighted GPA on a 4.00 scale
+- Remove a course or clear the full list
+- Automatically save courses in browser storage
+- Responsive layout with reduced-motion support
+- No backend, build tools or external assets required
+
+## GPA scale
+
+Each letter grade maps to grade points in `script.js` (for example, `A = 4.0`, `B = 3.0`, `F = 0`). The weighted GPA is calculated as:
+
+```text
+sum(credits × grade points) / sum(credits)
+```
+
+Adjust the `points` map in `script.js` if your institution uses a different scale.
 
 ## Run locally
 
-Open `index.html` in a browser. No build step or server is required.
+Open `index.html` in a modern browser. No build step or server is required.
 
 ## Publish with GitHub Pages
 
-Push these files to a GitHub repository, then open **Settings → Pages** and deploy the `main` branch from the repository root. The app has no backend, build dependency, or external asset requirement.
+1. Push the project files to a GitHub repository.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**, then choose `main` and `/ (root)`.
+4. Save and open the published URL shown on the Pages settings screen.
 
-Course data is stored in local browser storage and is not synced between devices. The SVG assets (`logo.svg` and `favicon.svg`) are served directly from the repository alongside the page.
+## Privacy
+
+Course data is saved in local browser storage on the current device. It is not sent to a server or synced between browsers/devices. Clearing the browser's site data removes the saved list.
+
+## Project files
+
+- `index.html` — page structure and metadata
+- `style.css` — responsive theme, layout and animations
+- `script.js` — GPA calculation and local persistence
+- `logo.svg` — header logo
+- `favicon.svg` — browser tab icon
