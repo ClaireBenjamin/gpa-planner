@@ -1,19 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GPA Planner</title>
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A simple, private GPA planner. Add courses and calculate your weighted GPA in your browser.">
+  <title>GPA Planner — Your semester, in focus</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <h1>GPA Planner</h1>
-  <input id="name" placeholder="Course name">
-  <input id="credits" type="number" min="1" max="6" placeholder="Credit hours">
-  <select id="grade"></select>
-  <button id="add">Add course</button>
-  <ul id="list"></ul>
-  <h2 id="result">GPA: 0.00</h2>
-  <script src="script.js"></script>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="GPA Planner home">
+        <span class="brand-mark" aria-hidden="true">g</span>
+        <span>grade<span class="brand-dot">.</span>plan</span>
+      </a>
+      <span class="private-note"><span class="status-dot"></span> Your data stays on this device</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR SEMESTER, IN FOCUS</p>
+        <h1 id="page-title">Make every<br><span>credit count.</span></h1>
+        <p class="intro-copy">Keep your courses in one place and see your GPA as you go.</p>
+      </section>
+
+      <section class="planner" aria-label="GPA planner">
+        <div class="score-card" aria-live="polite">
+          <div>
+            <p class="card-label">CURRENT GPA</p>
+            <p class="score-caption" id="score-caption">Add a course to get started</p>
+          </div>
+          <div class="score-number" id="result">0.00</div>
+          <div class="score-track" aria-hidden="true"><span id="score-fill"></span></div>
+          <div class="score-scale"><span>0.00</span><span>4.00</span></div>
+        </div>
+
+        <div class="courses-panel">
+          <div class="section-heading">
+            <div>
+              <p class="card-label">YOUR CLASSES</p>
+              <h2>Course list <span class="course-count" id="course-count">0</span></h2>
+            </div>
+            <button class="clear-button" id="clear" type="button" hidden>Clear all</button>
+          </div>
+
+          <form id="course-form" class="course-form">
+            <label class="field field-course">
+              <span>Course name</span>
+              <input id="name" name="name" type="text" placeholder="e.g. Introduction to Biology" maxlength="80" autocomplete="off" required>
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>Credits</span>
+                <input id="credits" name="credits" type="number" min="0.5" max="30" step="0.5" placeholder="3" required>
+              </label>
+              <label class="field">
+                <span>Grade</span>
+                <select id="grade" name="grade"></select>
+              </label>
+            </div>
+            <button class="add-button" id="add" type="submit"><span aria-hidden="true">+</span> Add course</button>
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+
+          <div class="course-list-wrap">
+            <ul id="list" class="course-list" aria-label="Courses"></ul>
+            <div class="empty-state" id="empty-state">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <p>Your course list is waiting.</p>
+              <span>Add your first class above to see your GPA.</span>
+            </div>
+          </div>
+          <p class="footnote">GPA is weighted by credit hours · 4.00 scale</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>Made for the next step. <span>Keep going ✦</span></footer>
+  </div>
 </body>
 </html>
