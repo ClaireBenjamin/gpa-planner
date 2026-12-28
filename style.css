@@ -25,9 +25,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .page-shell { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: #f7f7fc; text-decoration: none; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -.6px; }
-.brand-mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; color: #171329; background: var(--accent); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 21px; }
-.brand-dot { color: var(--accent); }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand img { display: block; width: 145px; height: auto; }
 .private-note { display: flex; align-items: center; gap: 9px; color: #a6adbd; font-size: 12px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px rgba(116, 228, 194, .7); }
 
